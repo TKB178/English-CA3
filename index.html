@@ -13,94 +13,14 @@
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
-        /* Battle Styles */
-        .battle-stage {
-            background: #1e1b4b; /* indigo-950 */
-            border-radius: 1rem;
-            padding: 1.5rem;
-            position: relative;
-            overflow: hidden;
-            min-height: 400px; /* Reduced height for better fit */
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-        }
-        .character {
-            width: 90px; /* Adjusted width */
-            height: 120px; /* Adjusted height */
-            background: #e2e8f0;
-            border-radius: 1rem 1rem 0 0;
-            position: relative;
-            transition: transform 0.2s;
-        }
-        .character.left { background: #6366f1; /* indigo-500 */ border: 3px solid #818cf8; }
-        .character.right { background: #f43f5e; /* rose-500 */ border: 3px solid #fb7185; }
-        
-        .bubble {
-            position: absolute;
-            bottom: 140px; /* Lowered position to fit new height */
-            padding: 1.25rem;
-            background: white;
-            border-radius: 1.5rem;
-            font-size: 1.1rem; /* readable size */
-            line-height: 1.3;
-            max-width: 260px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 10;
-            font-weight: 600;
-            color: #1f2937;
-        }
-        .bubble.visible { opacity: 1; transform: scale(1); }
-        .bubble::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            width: 25px;
-            height: 25px;
-            background: white;
-            transform: rotate(45deg);
-        }
-        .bubble.left { left: 10px; text-align: left; }
-        .bubble.left::after { left: 30px; }
-        
-        .bubble.right { right: 10px; text-align: right; }
-        .bubble.right::after { right: 30px; }
-
-        .vs-badge {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 3rem;
-            font-weight: 900;
-            color: rgba(255,255,255,0.1);
-            z-index: 0;
-        }
-        
-        .shake { animation: shake 0.5s; }
-        @keyframes shake {
-            0% { transform: translate(1px, 1px) rotate(0deg); }
-            10% { transform: translate(-1px, -2px) rotate(-1deg); }
-            20% { transform: translate(-3px, 0px) rotate(1deg); }
-            30% { transform: translate(3px, 2px) rotate(0deg); }
-            40% { transform: translate(1px, -1px) rotate(1deg); }
-            50% { transform: translate(-1px, 2px) rotate(-1deg); }
-            60% { transform: translate(-3px, 1px) rotate(0deg); }
-            100% { transform: translate(1px, -2px) rotate(-1deg); }
-        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
 
-    <!-- Navigation (Updated Color) -->
+    <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-sm text-white shadow-lg border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center h-16">
-                <!-- Updated: Link to top -->
                 <a href="#" class="font-bold text-xl tracking-wider hover:text-indigo-200 transition">GRAMMAR PROJECT</a>
                 <div class="hidden md:flex space-x-8">
                     <a href="#presentation" class="hover:text-yellow-400 transition">1. Slides</a>
@@ -117,22 +37,19 @@
         <div class="max-w-5xl mx-auto animate-fade-in-up">
             <h2 class="text-base md:text-lg font-semibold uppercase tracking-widest mb-6 opacity-80">Faculty of Social Science and Humanities</h2>
             <h1 class="text-6xl md:text-8xl font-extrabold mb-8 tracking-tight leading-tight">Adjectives:<br><span class="text-indigo-200">The Power of Descriptive</span></h1>
-            <!-- Updated: Course Code -->
             <p class="text-2xl md:text-3xl opacity-90 mb-12 font-light">BJEL1723 Academic English • Coursework 3</p>
             
-            <!-- Presented By Section: High Contrast & Larger -->
             <div class="inline-block bg-white text-indigo-900 rounded-2xl px-10 py-8 shadow-2xl transform hover:scale-105 transition duration-300">
                 <h3 class="text-base font-bold uppercase tracking-widest text-indigo-500 mb-6 border-b border-indigo-100 pb-3">Presented By</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4 text-left font-bold text-lg md:text-xl">
-                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">01.</span> Teoh Kai Boon </div>
-                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">02.</span> Ng Yin Hao </div>
-                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">03.</span> Hew Hao Shen </div>
-                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">04.</span> Bryan Goh Yu En </div>
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">01.</span> Hew Hao Shen </div>
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">02.</span> Bryan Goh Yu En </div>
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">03.</span> Ng Yin Hao </div>
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">04.</span> Teoh Kai Boon </div>
                 </div>
             </div>
         </div>
         
-        <!-- Scroll Indicator -->
         <div class="absolute bottom-10 animate-bounce opacity-50">
             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
         </div>
@@ -279,7 +196,7 @@
                     <div class="ppt-slide hidden" data-slide="7">
                         <div class="text-xs font-bold text-amber-500 uppercase tracking-widest mb-4">SLIDE 8</div>
                         <h3 class="text-4xl font-bold text-gray-900 mb-6">Superlative Adjectives</h3>
-                        <p class="text-xl text-gray-600 mb-8">Used to describe an object which is at the upper or lower limit of a quality.</p>
+                        <p class="text-xl text-gray-600 mb-8">Used to describe an object had the most of the particular quality within the group.</p>
                         
                         <div class="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg mb-6">
                             <h4 class="font-bold text-amber-800 mb-2">The Rule:</h4>
@@ -329,7 +246,7 @@
         <section id="quiz" class="scroll-mt-24">
             <div class="flex items-center gap-4 mb-6 border-b border-indigo-100 pb-4">
                 <div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">2</div>
-                <h2 class="text-3xl font-bold text-gray-800">Online Quiz: Team Quiz!</h2>
+                <h2 class="text-3xl font-bold text-gray-800">Online Quiz: Team Battle!</h2>
             </div>
 
             <div class="bg-gray-900 text-white rounded-2xl shadow-2xl overflow-hidden max-w-5xl mx-auto border-4 border-gray-800 relative">
@@ -369,9 +286,9 @@
                     <!-- NEW: START SCREEN (Cover Page) -->
                     <div id="quiz-start-screen" class="flex-1 flex flex-col justify-center items-center text-center py-4">
                         <div class="text-5xl mb-4">⚔️</div>
-                        <h3 class="text-2xl font-bold text-white mb-2">Ready for the Quiz?</h3>
+                        <h3 class="text-2xl font-bold text-white mb-2">Ready to Battle?</h3>
                         <p class="text-sm text-gray-300 mb-6 max-w-md">
-                            4 Teams. 6 Questions. <br>
+                            4 Teams. 6 Questions.<br>
                             Work together to answer correctly and earn points!
                         </p>
                         <button onclick="startQuiz()" class="bg-yellow-500 hover:bg-yellow-400 text-yellow-900 px-8 py-3 rounded-full font-bold shadow-lg transition transform hover:scale-105 animate-pulse text-lg">
@@ -484,64 +401,17 @@
                 <h2 class="text-3xl font-bold text-gray-800">The Ultimate Boast Battle</h2>
             </div>
 
-            <div class="bg-amber-50 rounded-2xl p-6 md:p-6 border border-amber-100 shadow-lg"> <!-- Reduced padding -->
-                <div class="flex flex-col lg:flex-row gap-8"> <!-- Reduced gap -->
-                    <div class="flex-1 flex flex-col justify-center">
-                        <span class="inline-block bg-amber-200 text-amber-900 text-xs px-2 py-1 rounded mb-4 font-bold tracking-wide self-start">ACTIVITY</span>
-                        <h3 class="text-2xl font-bold text-amber-900 mb-4">How it Works</h3>
-                        
-                        <!-- Grouping Strategy Block -->
-                        <div class="bg-white/60 p-4 rounded-lg border border-amber-200 mb-6 shadow-sm">
-                            <h4 class="font-bold text-amber-800 flex items-center gap-2 mb-2">
-                                <span>👥</span> Grouping: "The Antonym Split"
-                            </h4>
-                            <p class="text-sm text-amber-900/80 mb-2">
-                                Students receive cards with opposites (e.g., Hot/Cold). They find their partner, then split into two warring clans.
-                            </p>
-                        </div>
-
-                        <p class="text-amber-800 mb-2 leading-relaxed">
-                            A verbal showdown where students face off to "Roast" or "Boast" about a topic using Comparative and Superlative adjectives.
-                        </p>
-                        <p class="text-amber-800 mb-6 font-bold">
-                            Rules: Don't hesitate, don't repeat adjectives, and use correct grammar!
-                        </p>
-
-                        <button id="battle-btn" onclick="startBattleRound()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 rounded-xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-3">
-                            <span class="text-2xl">🔥</span> <span id="battle-btn-text">Start Battle Simulation</span>
-                        </button>
-                        <p id="battle-status" class="text-center text-amber-800 mt-2 text-sm opacity-0 transition-opacity">Judge is watching...</p>
-
-                    </div>
-                    
-                    <!-- Battle Visualization -->
-                    <div class="flex-1 battle-stage shadow-inner border border-indigo-900/30">
-                        <div class="vs-badge">VS</div>
-                        
-                        <!-- Topic Banner -->
-                        <div id="topic-banner" class="absolute top-4 left-0 right-0 text-center">
-                            <span class="bg-black/30 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest backdrop-blur-md">Current Topic</span>
-                            <div id="topic-text" class="text-white font-bold text-xl mt-1 drop-shadow-md">Waiting to start...</div>
-                        </div>
-
-                        <!-- Characters -->
-                        <div class="relative">
-                            <div id="bubble-left" class="bubble left">
-                                <span id="text-left">...</span>
-                            </div>
-                            <div id="char-left" class="character left mx-auto shadow-2xl"></div>
-                            <div class="text-white text-center text-xs font-bold mt-2 opacity-50 tracking-widest">CLAN A</div>
-                        </div>
-
-                        <div class="relative">
-                            <div id="bubble-right" class="bubble right">
-                                <span id="text-right">...</span>
-                            </div>
-                            <div id="char-right" class="character right mx-auto shadow-2xl"></div>
-                            <div class="text-white text-center text-xs font-bold mt-2 opacity-50 tracking-widest">CLAN B</div>
-                        </div>
-                    </div>
-                </div>
+            <!-- Warm "Battle" Placeholder Card -->
+            <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl h-[500px] flex items-center justify-center shadow-2xl relative overflow-hidden text-white">
+                 <!-- Background pattern -->
+                 <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+                 
+                 <div class="text-center z-10 animate-fade-in-up">
+                     <div class="text-7xl mb-6 drop-shadow-lg">🎤</div>
+                     <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none drop-shadow-xl">
+                        ACTIVITY<br>SESSION
+                     </h2>
+                 </div>
             </div>
         </section>
 
@@ -564,7 +434,7 @@
                     <h3 class="text-4xl font-extrabold mb-4 tracking-tight">Any Questions?</h3>
                     <p class="text-slate-300 max-w-2xl mx-auto mb-10 text-lg leading-relaxed">
                         We have reached the end of our journey through the Kingdom of Adjectives. 
-                        The floor is now open for questions regarding Adjective Types, Adjective Forms, or the Exceptions.
+                        The floor is now open for questions regarding Adjective Types or Forms.
                     </p>
                     
                     <div class="flex flex-wrap justify-center gap-4">
@@ -773,97 +643,7 @@
             document.getElementById('quiz-start-screen').classList.remove('hidden');
         }
 
-        // Init Quiz - No longer auto-load question, just setup
-        // loadBattleQuestion(); // Removed to let start screen take over
-
-        // --- ROAST BATTLE SIMULATION LOGIC ---
-        const topics = ["My Cat", "My House", "My Lunch", "My Shoes", "My Homework"];
-        
-        const battleScript = [
-            { side: 'left', text: "My [noun] is <strong>big</strong>." },
-            { side: 'right', text: "Ha! My [noun] is <strong>bigger</strong> than yours." },
-            { side: 'left', text: "My [noun] is the <strong>biggest</strong> in the world!" },
-            { side: 'right', text: "My [noun] is <strong>more expensive</strong>." },
-            { side: 'left', text: "My [noun] is the <strong>most expensive</strong> ever!" },
-            { side: 'right', text: "My [noun] is... uh... um..." },
-            { side: 'winner', text: "TIMED OUT! LEFT SIDE WINS!" }
-        ];
-
-        let battleStep = 0;
-        let currentTopic = "";
-        const battleBtn = document.getElementById('battle-btn');
-        const battleBtnText = document.getElementById('battle-btn-text');
-        const battleStatus = document.getElementById('battle-status');
-        const topicText = document.getElementById('topic-text');
-        const bubbleLeft = document.getElementById('bubble-left');
-        const bubbleRight = document.getElementById('bubble-right');
-        const textLeft = document.getElementById('text-left');
-        const textRight = document.getElementById('text-right');
-        const charLeft = document.getElementById('char-left');
-        const charRight = document.getElementById('char-right');
-
-        function startBattleRound() {
-            // Reset
-            battleStep = 0;
-            bubbleLeft.classList.remove('visible');
-            bubbleRight.classList.remove('visible');
-            battleBtn.disabled = true;
-            battleBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            battleStatus.style.opacity = '1';
-            
-            // Pick Topic
-            currentTopic = topics[Math.floor(Math.random() * topics.length)];
-            topicText.innerText = currentTopic;
-            topicText.classList.add('animate-pulse');
-
-            nextBattleLine();
-        }
-
-        function nextBattleLine() {
-            if (battleStep >= battleScript.length) {
-                // End
-                battleBtn.disabled = false;
-                battleBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                battleBtnText.innerText = "Start New Battle";
-                battleStatus.style.opacity = '0';
-                topicText.classList.remove('animate-pulse');
-                return;
-            }
-
-            const line = battleScript[battleStep];
-            // Format text with topic
-            const spokenText = line.text.replace('[noun]', currentTopic.split(' ')[1].toLowerCase());
-
-            if (line.side === 'winner') {
-                topicText.innerText = line.text;
-                topicText.style.color = '#fb7185';
-                charRight.classList.add('shake'); // Loser shakes
-                setTimeout(() => {
-                    charRight.classList.remove('shake');
-                    nextBattleLine();
-                }, 1000);
-                battleStep++;
-                return;
-            }
-
-            if (line.side === 'left') {
-                textLeft.innerHTML = spokenText;
-                bubbleLeft.classList.add('visible');
-                bubbleRight.classList.remove('visible');
-                charLeft.style.transform = "scale(1.1)";
-                charRight.style.transform = "scale(1)";
-            } else {
-                textRight.innerHTML = spokenText;
-                bubbleRight.classList.add('visible');
-                bubbleLeft.classList.remove('visible');
-                charRight.style.transform = "scale(1.1)";
-                charLeft.style.transform = "scale(1)";
-            }
-
-            battleStep++;
-            setTimeout(nextBattleLine, 1500); // Wait for reading
-        }
-
     </script>
 </body>
 </html>
+```

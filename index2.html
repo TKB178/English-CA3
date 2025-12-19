@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjective Project - Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .slide-enter { animation: fade-in-up 0.5s ease-out; }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Battle Styles */
+        .battle-stage {
+            background: #1e1b4b; /* indigo-950 */
+            border-radius: 1rem;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px; /* Reduced height for better fit */
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .character {
+            width: 90px; /* Adjusted width */
+            height: 120px; /* Adjusted height */
+            background: #e2e8f0;
+            border-radius: 1rem 1rem 0 0;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .character.left { background: #6366f1; /* indigo-500 */ border: 3px solid #818cf8; }
+        .character.right { background: #f43f5e; /* rose-500 */ border: 3px solid #fb7185; }
+        
+        .bubble {
+            position: absolute;
+            bottom: 140px; /* Lowered position to fit new height */
+            padding: 1.25rem;
+            background: white;
+            border-radius: 1.5rem;
+            font-size: 1.1rem; /* readable size */
+            line-height: 1.3;
+            max-width: 260px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .bubble.visible { opacity: 1; transform: scale(1); }
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            width: 25px;
+            height: 25px;
+            background: white;
+            transform: rotate(45deg);
+        }
+        .bubble.left { left: 10px; text-align: left; }
+        .bubble.left::after { left: 30px; }
+        
+        .bubble.right { right: 10px; text-align: right; }
+        .bubble.right::after { right: 30px; }
+
+        .vs-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.1);
+            z-index: 0;
+        }
+        
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation (Updated Color) -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-sm text-white shadow-lg border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Updated: Link to top -->
+                <a href="#" class="font-bold text-xl tracking-wider hover:text-indigo-200 transition">GRAMMAR PROJECT</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#presentation" class="hover:text-yellow-400 transition">1. Slides</a>
+                    <a href="#quiz" class="hover:text-yellow-400 transition">2. Quiz</a>
+                    <a href="#activity" class="hover:text-yellow-400 transition">3. Battle</a>
+                    <a href="#qa" class="hover:text-yellow-400 transition">4. Q&A</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HEADER: Title & Members (Full Screen Mode) -->
+    <header class="min-h-screen flex flex-col justify-center items-center bg-gradient-to-r from-indigo-800 to-purple-800 text-white text-center px-4">
+        <div class="max-w-5xl mx-auto animate-fade-in-up">
+            <h2 class="text-base md:text-lg font-semibold uppercase tracking-widest mb-6 opacity-80">Faculty of Social Science and Humanities</h2>
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-8 tracking-tight leading-tight">Adjectives:<br><span class="text-indigo-200">The Power of Descriptive</span></h1>
+            <!-- Updated: Course Code -->
+            <p class="text-2xl md:text-3xl opacity-90 mb-12 font-light">BJEL1723 Academic English • Coursework 3</p>
+            
+            <!-- Presented By Section: High Contrast & Larger -->
+            <div class="inline-block bg-white text-indigo-900 rounded-2xl px-10 py-8 shadow-2xl transform hover:scale-105 transition duration-300">
+                <h3 class="text-base font-bold uppercase tracking-widest text-indigo-500 mb-6 border-b border-indigo-100 pb-3">Presented By</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4 text-left font-bold text-lg md:text-xl">
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">01.</span> Teoh Kai Boon </div>
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">02.</span> Ng Yin Hao </div>
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">03.</span> Hew Hao Shen </div>
+                    <div class="flex items-center gap-3"><span class="text-indigo-400 text-sm">04.</span> Bryan Goh Yu En </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 animate-bounce opacity-50">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-16 space-y-32">
+
+        <!-- 2. PRESENTATION SLIDES (Slideshow Mode) -->
+        <section id="presentation" class="slide-enter scroll-mt-24">
+            <div class="flex items-center justify-between gap-4 mb-6 border-b border-indigo-100 pb-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">1</div>
+                    <h2 class="text-3xl font-bold text-gray-800">Presentation Slides</h2>
+                </div>
+                <div class="text-gray-400 font-mono text-sm" id="slide-counter">Slide 1 of 8</div>
+            </div>
+
+            <!-- Slide Display Window -->
+            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden min-h-[400px] border border-gray-100 flex flex-col">
+                
+                <!-- SLIDE CONTENT CONTAINER -->
+                <div id="slides-wrapper" class="flex-1 p-8 md:p-12 flex flex-col justify-center">
+                    
+                    <!-- Slide 1: Introduction (Presenter 1) -->
+                    <div class="ppt-slide hidden" data-slide="0">
+                        <div class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-4">SLIDE 1</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Introduction to Adjectives</h3>
+                        <p class="text-xl text-gray-600 mb-8 leading-relaxed">Words that describe or modify other words, making your writing specific and interesting.</p>
+                        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
+                            <p class="text-lg text-indigo-900 font-medium mb-2">Examples:</p>
+                            <p class="font-mono text-gray-600">sharp, small, blue, glamorous</p>
+                            <div class="mt-4 pt-4 border-t border-indigo-200">
+                                <p class="text-gray-500 italic">"A <span class="font-bold text-indigo-600">big, beautiful</span> bungalow."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Possessive (Presenter 1) -->
+                    <div class="ppt-slide hidden" data-slide="1">
+                        <div class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-4">SLIDE 2</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Possessive Adjectives</h3>
+                        <p class="text-xl text-gray-600 mb-6">Used to indicate possession (ownership).</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="font-bold text-gray-800 mb-2">Key Words</h4>
+                                <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                    <li>My, Your</li>
+                                    <li>Our, Their</li>
+                                    <li>His, Her, Its</li>
+                                </ul>
+                            </div>
+                            <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                                <h4 class="font-bold text-indigo-800 mb-2">Examples</h4>
+                                <p class="mb-2">"I think you forgot <span class="font-bold text-indigo-600">your</span> purse."</p>
+                                <p>"Malacca is famous for <span class="font-bold text-indigo-600">its</span> history."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Demonstrative (Presenter 2) -->
+                    <div class="ppt-slide hidden" data-slide="2">
+                        <div class="text-xs font-bold text-purple-500 uppercase tracking-widest mb-4">SLIDE 3</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Demonstrative Adjectives</h3>
+                        <p class="text-xl text-gray-600 mb-8">Used to indicate or demonstrate specific people or things.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <div class="bg-purple-100 text-purple-800 font-bold p-4 rounded-xl text-xl">THIS</div>
+                            <div class="bg-purple-100 text-purple-800 font-bold p-4 rounded-xl text-xl">THAT</div>
+                            <div class="bg-purple-100 text-purple-800 font-bold p-4 rounded-xl text-xl">THESE</div>
+                            <div class="bg-purple-100 text-purple-800 font-bold p-4 rounded-xl text-xl">THOSE</div>
+                        </div>
+                        <div class="mt-8 text-center text-lg text-gray-500">
+                            "Please put <span class="font-bold text-purple-600 border-b-2 border-purple-400">those</span> cookies on the plate."
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Numbers (Presenter 2) -->
+                    <div class="ppt-slide hidden" data-slide="3">
+                        <div class="text-xs font-bold text-purple-500 uppercase tracking-widest mb-4">SLIDE 4</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Numbers Adjectives</h3>
+                        <p class="text-xl text-gray-600 mb-6">Answer the question "How many?"</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 bg-white border p-4 rounded-lg shadow-sm">
+                                <div class="bg-purple-600 text-white px-3 py-1 rounded font-bold">Cardinal</div>
+                                <span class="text-gray-700">One, Two, Ten... ("She ate <span class="font-bold text-purple-600">three</span> apples.")</span>
+                            </div>
+                            <div class="flex items-center gap-4 bg-white border p-4 rounded-lg shadow-sm">
+                                <div class="bg-purple-600 text-white px-3 py-1 rounded font-bold">Ordinal</div>
+                                <span class="text-gray-700">First, Second, Third... ("He won <span class="font-bold text-purple-600">second</span> place.")</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5: Interrogative (Presenter 3) -->
+                    <div class="ppt-slide hidden" data-slide="4">
+                        <div class="text-xs font-bold text-pink-500 uppercase tracking-widest mb-4">SLIDE 5</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Interrogative Adjectives</h3>
+                        <p class="text-xl text-gray-600 mb-8">Used in questions to modify nouns.</p>
+                        <div class="flex justify-center gap-8 mb-8">
+                            <div class="w-32 h-32 rounded-full bg-pink-100 flex items-center justify-center text-2xl font-bold text-pink-600 border-4 border-pink-200 shadow-inner">WHICH</div>
+                            <div class="w-32 h-32 rounded-full bg-pink-100 flex items-center justify-center text-2xl font-bold text-pink-600 border-4 border-pink-200 shadow-inner">WHAT</div>
+                            <div class="w-32 h-32 rounded-full bg-pink-100 flex items-center justify-center text-2xl font-bold text-pink-600 border-4 border-pink-200 shadow-inner">WHOSE</div>
+                        </div>
+                        <p class="text-center text-lg">"<span class="font-bold text-pink-600">Whose</span> car is this?"</p>
+                    </div>
+
+                    <!-- Slide 6: Attributive (Presenter 3) -->
+                    <div class="ppt-slide hidden" data-slide="5">
+                        <div class="text-xs font-bold text-pink-500 uppercase tracking-widest mb-4">SLIDE 6</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Attributive Adjectives</h3>
+                        <div class="bg-pink-50 rounded-xl p-8 border border-pink-100">
+                            <p class="text-xl text-pink-900 mb-4 font-semibold">Adjectives that stand immediately before the noun.</p>
+                            <p class="text-gray-600 mb-6">This is the most common type of adjective usage.</p>
+                            <div class="flex flex-col gap-2 font-mono text-lg bg-white p-4 rounded border border-pink-200">
+                                <p>1. "The <span class="font-bold text-pink-600">red</span> balloon."</p>
+                                <p>2. "A <span class="font-bold text-pink-600">happy</span> child."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 7: Comparative (Presenter 4) -->
+                    <div class="ppt-slide hidden" data-slide="6">
+                        <div class="text-xs font-bold text-amber-500 uppercase tracking-widest mb-4">SLIDE 7</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Comparative Adjectives</h3>
+                        <p class="text-xl text-gray-600 mb-8">Used to compare differences between the two objects they modify.</p>
+                        
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg mb-6">
+                            <h4 class="font-bold text-amber-800 mb-2">The Rule:</h4>
+                            <p class="text-gray-700">Add <span class="font-bold">'-er'</span> (for short words) or <span class="font-bold">'more'</span> (for long words).</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <span class="text-2xl">📏</span>
+                                <p class="text-lg">"My essay is <span class="font-bold text-amber-600">longer</span> than yours."</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="text-2xl">💅</span>
+                                <p class="text-lg">"She is <span class="font-bold text-amber-600">more beautiful</span> than her sister."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 8: Superlative (Presenter 4) -->
+                    <div class="ppt-slide hidden" data-slide="7">
+                        <div class="text-xs font-bold text-amber-500 uppercase tracking-widest mb-4">SLIDE 8</div>
+                        <h3 class="text-4xl font-bold text-gray-900 mb-6">Superlative Adjectives</h3>
+                        <p class="text-xl text-gray-600 mb-8">Used to describe an object which is at the upper or lower limit of a quality.</p>
+                        
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg mb-6">
+                            <h4 class="font-bold text-amber-800 mb-2">The Rule:</h4>
+                            <p class="text-gray-700">Add <span class="font-bold">'-est'</span> (for short words) or <span class="font-bold">'most'</span> (for long words).</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <span class="text-2xl">✂️</span>
+                                <p class="text-lg">"Shirley’s hair is the <span class="font-bold text-amber-600">shortest</span>."</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="text-2xl">👗</span>
+                                <p class="text-lg">"This is the <span class="font-bold text-amber-600">most beautiful</span> dress I have ever seen."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CONTROLS -->
+                <div class="bg-gray-50 p-4 flex justify-between items-center border-t border-gray-200">
+                    <button onclick="changeSlide(-1)" class="flex items-center gap-2 px-6 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 transition shadow-sm font-medium text-gray-700">
+                        <span>←</span> Previous
+                    </button>
+                    
+                    <div class="flex gap-2">
+                        <!-- Dots Indicator -->
+                        <span class="w-3 h-3 rounded-full bg-indigo-600 dot-indicator"></span>
+                        <span class="w-3 h-3 rounded-full bg-gray-300 dot-indicator"></span>
+                        <span class="w-3 h-3 rounded-full bg-gray-300 dot-indicator"></span>
+                        <span class="w-3 h-3 rounded-full bg-gray-300 dot-indicator"></span>
+                        <span class="w-3 h-3 rounded-full bg-gray-300 dot-indicator"></span>
+                        <span class="w-3 h-3 rounded-full bg-gray-300 dot-indicator"></span>
+                        <span class="w-3 h-3 rounded-full bg-gray-300 dot-indicator"></span>
+                        <span class="w-3 h-3 rounded-full bg-gray-300 dot-indicator"></span>
+                    </div>
+
+                    <button onclick="changeSlide(1)" class="flex items-center gap-2 px-6 py-2 bg-indigo-600 border border-indigo-600 rounded-lg hover:bg-indigo-700 transition shadow-sm font-medium text-white">
+                        Next <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ONLINE QUIZ (TEAM BATTLE) - COMPACT -->
+        <section id="quiz" class="scroll-mt-24">
+            <div class="flex items-center gap-4 mb-6 border-b border-indigo-100 pb-4">
+                <div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">2</div>
+                <h2 class="text-3xl font-bold text-gray-800">Online Quiz: Team Battle!</h2>
+            </div>
+
+            <div class="bg-gray-900 text-white rounded-2xl shadow-2xl overflow-hidden max-w-5xl mx-auto border-4 border-gray-800 relative">
+                
+                <!-- Game Header (Compact) -->
+                <div class="p-2 bg-gradient-to-r from-purple-900 to-indigo-900 border-b border-white/10 text-center">
+                    <h2 class="text-xl font-bold text-yellow-400">🏆 The Adjective Championship 🏆</h2>
+                </div>
+
+                <!-- SCOREBOARD (Compact) -->
+                <div class="grid grid-cols-4 gap-px bg-gray-700">
+                    <!-- Team 1 -->
+                    <div class="bg-red-900/40 p-2 text-center">
+                        <div class="text-[10px] font-bold text-red-300 uppercase tracking-wider">Team A</div>
+                        <div id="score-a" class="text-xl font-bold text-white leading-none">0</div>
+                    </div>
+                    <!-- Team 2 -->
+                    <div class="bg-blue-900/40 p-2 text-center">
+                        <div class="text-[10px] font-bold text-blue-300 uppercase tracking-wider">Team B</div>
+                        <div id="score-b" class="text-xl font-bold text-white leading-none">0</div>
+                    </div>
+                    <!-- Team 3 -->
+                    <div class="bg-green-900/40 p-2 text-center">
+                        <div class="text-[10px] font-bold text-green-300 uppercase tracking-wider">Team C</div>
+                        <div id="score-c" class="text-xl font-bold text-white leading-none">0</div>
+                    </div>
+                    <!-- Team 4 -->
+                    <div class="bg-yellow-900/40 p-2 text-center">
+                        <div class="text-[10px] font-bold text-yellow-300 uppercase tracking-wider">Team D</div>
+                        <div id="score-d" class="text-xl font-bold text-white leading-none">0</div>
+                    </div>
+                </div>
+                
+                <!-- Main Body (Reduced Height & Padding) -->
+                <div class="p-6 relative min-h-[320px] flex flex-col">
+                    
+                    <!-- NEW: START SCREEN (Cover Page) -->
+                    <div id="quiz-start-screen" class="flex-1 flex flex-col justify-center items-center text-center py-4">
+                        <div class="text-5xl mb-4">⚔️</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Ready to Battle?</h3>
+                        <p class="text-sm text-gray-300 mb-6 max-w-md">
+                            4 Teams. 6 Questions. One Winner. <br>
+                            Work together to answer correctly and earn points!
+                        </p>
+                        <button onclick="startQuiz()" class="bg-yellow-500 hover:bg-yellow-400 text-yellow-900 px-8 py-3 rounded-full font-bold shadow-lg transition transform hover:scale-105 animate-pulse text-lg">
+                            Start Quiz 🚀
+                        </button>
+                    </div>
+
+                    <!-- Question Stage (Hidden Initially) -->
+                    <div id="quiz-stage" class="hidden flex-1 flex flex-col justify-between">
+                        <div class="text-center">
+                            <span class="text-xs font-bold text-indigo-300 uppercase tracking-widest">Question <span id="q-current">1</span> of 6</span>
+                            <h3 class="text-2xl font-bold mt-2 mb-4 text-white leading-tight" id="question-text">Loading...</h3>
+                        </div>
+
+                        <!-- Answer Reveal Area (Hidden initially) -->
+                        <div id="answer-reveal" class="hidden bg-emerald-600/20 border border-emerald-500/50 rounded-lg p-4 text-center mb-4 backdrop-blur-sm animate-fade-in-up">
+                            <p class="text-emerald-300 text-xs uppercase font-bold mb-1">Correct Answer</p>
+                            <p id="correct-answer-text" class="text-xl font-bold text-white">Answer here</p>
+                            <!-- Explanation Text -->
+                            <p id="explanation-text" class="text-emerald-100 text-xs italic border-t border-emerald-500/30 pt-2 mt-1">
+                                Explanation goes here...
+                            </p>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex flex-col items-center gap-4 mt-auto">
+                            <button id="reveal-btn" onclick="revealAnswer()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2 rounded-full font-bold shadow-lg transition transform hover:scale-105 text-sm">
+                                👀 Reveal Answer
+                            </button>
+                            
+                            <!-- Point Awarding Controls (Hidden initially) -->
+                            <div id="award-buttons" class="hidden flex-col items-center gap-3 w-full">
+                                <div class="grid grid-cols-4 gap-2 w-full max-w-2xl">
+                                    <!-- Team A Controls -->
+                                    <div class="flex flex-col items-center bg-gray-800/50 p-1 rounded border border-gray-700">
+                                        <span class="text-[10px] font-bold text-red-300 mb-1">Team A</span>
+                                        <div class="flex gap-1">
+                                            <button onclick="changeScore('a', 1)" class="bg-red-600 hover:bg-red-500 text-white w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Add">+</button>
+                                            <button onclick="changeScore('a', -1)" class="bg-red-900 hover:bg-red-800 text-red-200 w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Remove">-</button>
+                                        </div>
+                                    </div>
+                                    <!-- Team B Controls -->
+                                    <div class="flex flex-col items-center bg-gray-800/50 p-1 rounded border border-gray-700">
+                                        <span class="text-[10px] font-bold text-blue-300 mb-1">Team B</span>
+                                        <div class="flex gap-1">
+                                            <button onclick="changeScore('b', 1)" class="bg-blue-600 hover:bg-blue-500 text-white w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Add">+</button>
+                                            <button onclick="changeScore('b', -1)" class="bg-blue-900 hover:bg-blue-800 text-blue-200 w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Remove">-</button>
+                                        </div>
+                                    </div>
+                                    <!-- Team C Controls -->
+                                    <div class="flex flex-col items-center bg-gray-800/50 p-1 rounded border border-gray-700">
+                                        <span class="text-[10px] font-bold text-green-300 mb-1">Team C</span>
+                                        <div class="flex gap-1">
+                                            <button onclick="changeScore('c', 1)" class="bg-green-600 hover:bg-green-500 text-white w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Add">+</button>
+                                            <button onclick="changeScore('c', -1)" class="bg-green-900 hover:bg-green-800 text-green-200 w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Remove">-</button>
+                                        </div>
+                                    </div>
+                                    <!-- Team D Controls -->
+                                    <div class="flex flex-col items-center bg-gray-800/50 p-1 rounded border border-gray-700">
+                                        <span class="text-[10px] font-bold text-yellow-300 mb-1">Team D</span>
+                                        <div class="flex gap-1">
+                                            <button onclick="changeScore('d', 1)" class="bg-yellow-600 hover:bg-yellow-500 text-white w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Add">+</button>
+                                            <button onclick="changeScore('d', -1)" class="bg-yellow-900 hover:bg-yellow-800 text-yellow-200 w-6 h-6 rounded flex items-center justify-center font-bold text-sm" title="Remove">-</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Bar (Persistent) -->
+                            <div class="flex gap-4 w-full justify-center border-t border-white/10 pt-3">
+                                <button id="prev-btn" onclick="prevQuestion()" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-1 rounded-full font-bold transition hover:scale-105 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-sm">
+                                    <span>⬅</span> Previous
+                                </button>
+                                <button id="next-btn" onclick="nextQuestion()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-1 rounded-full font-bold transition hover:scale-105 flex items-center gap-2 text-sm">
+                                    Next <span>➡</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Final Screen -->
+                    <div id="final-screen" class="hidden text-center py-8">
+                        <!-- Initial Game Over View -->
+                        <div id="game-over-content">
+                            <div class="text-6xl mb-4">🏁</div>
+                            <h3 class="text-3xl font-bold mb-2">Quiz Finished!</h3>
+                            <p class="text-lg text-gray-300 mb-6">All questions have been answered.</p>
+                            <button onclick="checkFinalResults()" class="bg-yellow-500 hover:bg-yellow-400 text-yellow-900 px-8 py-3 rounded-full font-bold shadow-lg transition transform hover:scale-105 text-lg animate-pulse">
+                                🏆 Check Final Scoreboard
+                            </button>
+                        </div>
+
+                        <!-- Winner Reveal View (Hidden initially) -->
+                        <div id="winner-reveal" class="hidden animate-fade-in-up">
+                            <div class="text-6xl mb-4">👑</div>
+                            <h3 class="text-2xl font-bold text-gray-400 mb-2">The Winner is...</h3>
+                            <div class="text-4xl md:text-5xl font-extrabold text-yellow-400 mb-4" id="winner-name">Team A</div>
+                            <p class="text-xl text-gray-300 mb-8">Score: <span id="winner-score" class="font-bold text-white">0</span> pts</p>
+                            <button onclick="resetGame()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2 rounded-lg font-bold text-sm">Play Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ACTIVITY (BOAST BATTLE) -->
+        <section id="activity" class="scroll-mt-24">
+            <div class="flex items-center gap-4 mb-10 border-b border-indigo-100 pb-4">
+                <div class="bg-rose-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">3</div>
+                <h2 class="text-3xl font-bold text-gray-800">The Ultimate Boast Battle</h2>
+            </div>
+
+            <div class="bg-amber-50 rounded-2xl p-6 md:p-6 border border-amber-100 shadow-lg"> <!-- Reduced padding -->
+                <div class="flex flex-col lg:flex-row gap-8"> <!-- Reduced gap -->
+                    <div class="flex-1 flex flex-col justify-center">
+                        <span class="inline-block bg-amber-200 text-amber-900 text-xs px-2 py-1 rounded mb-4 font-bold tracking-wide self-start">ACTIVITY</span>
+                        <h3 class="text-2xl font-bold text-amber-900 mb-4">How it Works</h3>
+                        
+                        <!-- Grouping Strategy Block -->
+                        <div class="bg-white/60 p-4 rounded-lg border border-amber-200 mb-6 shadow-sm">
+                            <h4 class="font-bold text-amber-800 flex items-center gap-2 mb-2">
+                                <span>👥</span> Grouping: "The Antonym Split"
+                            </h4>
+                            <p class="text-sm text-amber-900/80 mb-2">
+                                Students receive cards with opposites (e.g., Hot/Cold). They find their partner, then split into two warring clans.
+                            </p>
+                        </div>
+
+                        <p class="text-amber-800 mb-2 leading-relaxed">
+                            A verbal showdown where students face off to "Roast" or "Boast" about a topic using Comparative and Superlative adjectives.
+                        </p>
+                        <p class="text-amber-800 mb-6 font-bold">
+                            Rules: Don't hesitate, don't repeat adjectives, and use correct grammar!
+                        </p>
+
+                        <button id="battle-btn" onclick="startBattleRound()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 rounded-xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-3">
+                            <span class="text-2xl">🔥</span> <span id="battle-btn-text">Start Battle Simulation</span>
+                        </button>
+                        <p id="battle-status" class="text-center text-amber-800 mt-2 text-sm opacity-0 transition-opacity">Judge is watching...</p>
+
+                    </div>
+                    
+                    <!-- Battle Visualization -->
+                    <div class="flex-1 battle-stage shadow-inner border border-indigo-900/30">
+                        <div class="vs-badge">VS</div>
+                        
+                        <!-- Topic Banner -->
+                        <div id="topic-banner" class="absolute top-4 left-0 right-0 text-center">
+                            <span class="bg-black/30 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest backdrop-blur-md">Current Topic</span>
+                            <div id="topic-text" class="text-white font-bold text-xl mt-1 drop-shadow-md">Waiting to start...</div>
+                        </div>
+
+                        <!-- Characters -->
+                        <div class="relative">
+                            <div id="bubble-left" class="bubble left">
+                                <span id="text-left">...</span>
+                            </div>
+                            <div id="char-left" class="character left mx-auto shadow-2xl"></div>
+                            <div class="text-white text-center text-xs font-bold mt-2 opacity-50 tracking-widest">CLAN A</div>
+                        </div>
+
+                        <div class="relative">
+                            <div id="bubble-right" class="bubble right">
+                                <span id="text-right">...</span>
+                            </div>
+                            <div id="char-right" class="character right mx-auto shadow-2xl"></div>
+                            <div class="text-white text-center text-xs font-bold mt-2 opacity-50 tracking-widest">CLAN B</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Q&A SESSION -->
+        <section id="qa" class="scroll-mt-24 pb-20">
+            <div class="flex items-center gap-4 mb-10 border-b border-indigo-100 pb-4">
+                <div class="bg-teal-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg">4</div>
+                <h2 class="text-3xl font-bold text-gray-800">Q & A Session</h2>
+            </div>
+
+            <!-- Changed to High Contrast Dark Theme -->
+            <div class="bg-gray-950 text-white border-2 border-yellow-500 rounded-2xl p-12 text-center shadow-2xl relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-teal-400 via-indigo-500 to-purple-500"></div>
+                
+                <div class="relative z-10">
+                    <div class="w-24 h-24 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center mx-auto mb-6 text-5xl shadow-inner text-white border border-white/20">
+                        💬
+                    </div>
+                    <h3 class="text-4xl font-extrabold mb-4 tracking-tight">Any Questions?</h3>
+                    <p class="text-slate-300 max-w-2xl mx-auto mb-10 text-lg leading-relaxed">
+                        We have reached the end of our journey through the Kingdom of Adjectives. 
+                        The floor is now open for questions regarding Adjective Types, Adjective Forms, or the Exceptions.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <div class="px-8 py-4 bg-white text-slate-900 rounded-xl text-sm font-bold shadow-lg transform hover:-translate-y-1 transition border border-transparent hover:border-indigo-500 cursor-pointer">
+                            🙋‍♂️ Ask about Attribute Adjectives
+                        </div>
+                        <div class="px-8 py-4 bg-white text-slate-900 rounded-xl text-sm font-bold shadow-lg transform hover:-translate-y-1 transition border border-transparent hover:border-indigo-500 cursor-pointer">
+                            🙋‍♀️ Ask about Comparative Adjectives
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 text-center text-sm">
+        <!-- Updated: Course Code -->
+        <p>Created for Academic English BJEL1723</p>
+    </footer>
+
+    <!-- JavaScript for Quiz & Game Logic -->
+    <script>
+        // --- SLIDESHOW LOGIC ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.ppt-slide');
+        const dots = document.querySelectorAll('.dot-indicator');
+        const slideCounter = document.getElementById('slide-counter');
+
+        function showSlide(n) {
+            if (n >= slides.length) { slideIndex = 0; }
+            else if (n < 0) { slideIndex = slides.length - 1; }
+            else { slideIndex = n; }
+
+            slides.forEach(slide => slide.classList.add('hidden'));
+            dots.forEach(dot => {
+                dot.classList.remove('bg-indigo-600');
+                dot.classList.add('bg-gray-300');
+            });
+
+            slides[slideIndex].classList.remove('hidden');
+            dots[slideIndex].classList.remove('bg-gray-300');
+            dots[slideIndex].classList.add('bg-indigo-600');
+            
+            slides[slideIndex].classList.remove('slide-enter');
+            void slides[slideIndex].offsetWidth; 
+            slides[slideIndex].classList.add('slide-enter');
+
+            slideCounter.innerText = `Slide ${slideIndex + 1} of ${slides.length}`;
+        }
+
+        function changeSlide(n) {
+            showSlide(slideIndex + n);
+        }
+        showSlide(0);
+
+        // --- TEAM BATTLE QUIZ LOGIC (NEW) ---
+        const battleQuestions = [
+            { 
+                q: "Which word is a Possessive Adjective in: 'I forgot your purse'?", 
+                a: "YOUR",
+                explanation: "Possessive adjectives (my, your, his) are used to show ownership."
+            },
+            { 
+                q: "What is the Comparative form of 'Bad'?", 
+                a: "WORSE",
+                explanation: "'Bad' is an irregular adjective. It changes form completely (Bad -> Worse -> Worst)."
+            },
+            { 
+                q: "True or False: 'Those' is a Demonstrative Adjective.", 
+                a: "TRUE",
+                explanation: "Demonstrative adjectives (this, that, these, those) point to specific things."
+            },
+            { 
+                q: "Complete: 'This doll is the _____.' (pretty)", 
+                a: "PRETTIEST",
+                explanation: "For 2-syllable words ending in 'y', change 'y' to 'i' and add '-est'."
+            },
+            { 
+                q: "Is 'Which' an Interrogative Adjective?", 
+                a: "YES",
+                explanation: "Interrogative adjectives (which, what, whose) are used to ask questions about nouns."
+            },
+            { 
+                q: "Superlative form of 'Beautiful'?", 
+                a: "MOST BEAUTIFUL",
+                explanation: "For long adjectives (3+ syllables), we use 'most' instead of adding '-est'."
+            }
+        ];
+
+        let qIndex = 0;
+        let scores = { a: 0, b: 0, c: 0, d: 0 };
+
+        // NEW START FUNCTION
+        function startQuiz() {
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-stage').classList.remove('hidden');
+            loadBattleQuestion();
+        }
+
+        function loadBattleQuestion() {
+            if (qIndex >= battleQuestions.length) {
+                document.getElementById('quiz-stage').classList.add('hidden');
+                document.getElementById('final-screen').classList.remove('hidden');
+                return;
+            }
+            
+            const currentQ = battleQuestions[qIndex];
+            document.getElementById('question-text').innerText = currentQ.q;
+            document.getElementById('q-current').innerText = qIndex + 1;
+            document.getElementById('correct-answer-text').innerText = currentQ.a;
+            document.getElementById('explanation-text').innerText = currentQ.explanation; // Load explanation
+            
+            // Reset UI states
+            document.getElementById('answer-reveal').classList.add('hidden');
+            document.getElementById('reveal-btn').classList.remove('hidden');
+            document.getElementById('award-buttons').classList.add('hidden');
+            document.getElementById('award-buttons').classList.remove('flex');
+
+            // Button states
+            document.getElementById('prev-btn').disabled = (qIndex === 0);
+            const nextBtn = document.getElementById('next-btn');
+            if(qIndex === battleQuestions.length - 1) {
+                nextBtn.innerHTML = "Finish <span>🏁</span>";
+            } else {
+                nextBtn.innerHTML = "Next <span>➡</span>";
+            }
+        }
+
+        function revealAnswer() {
+            document.getElementById('answer-reveal').classList.remove('hidden');
+            document.getElementById('reveal-btn').classList.add('hidden');
+            document.getElementById('award-buttons').classList.remove('hidden');
+            document.getElementById('award-buttons').classList.add('flex'); 
+        }
+
+        function changeScore(team, delta) {
+            scores[team] += delta;
+            
+            const scoreEl = document.getElementById(`score-${team}`);
+            scoreEl.innerText = scores[team];
+            
+            // Animation
+            scoreEl.classList.remove('scale-150', 'text-yellow-400', 'text-red-500');
+            void scoreEl.offsetWidth; // trigger reflow
+            
+            if (delta > 0) {
+                scoreEl.classList.add('scale-150', 'text-yellow-400');
+            } else {
+                scoreEl.classList.add('scale-150', 'text-red-500');
+            }
+            
+            setTimeout(() => scoreEl.classList.remove('scale-150', 'text-yellow-400', 'text-red-500'), 200);
+        }
+
+        function prevQuestion() {
+            if (qIndex > 0) {
+                qIndex--;
+                loadBattleQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            qIndex++;
+            loadBattleQuestion();
+        }
+
+        // NEW: Function to calculate and show winner
+        function checkFinalResults() {
+            document.getElementById('game-over-content').classList.add('hidden');
+            document.getElementById('winner-reveal').classList.remove('hidden');
+            
+            let maxScore = -Infinity;
+            let winners = [];
+            
+            // Find max score
+            for (const [team, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    winners = [team];
+                } else if (score === maxScore) {
+                    winners.push(team);
+                }
+            }
+            
+            // Format winner text
+            const teamNames = { a: "Team A", b: "Team B", c: "Team C", d: "Team D" };
+            const winnerText = winners.map(w => teamNames[w]).join(" & ");
+            
+            document.getElementById('winner-name').innerText = winnerText;
+            document.getElementById('winner-score').innerText = maxScore;
+        }
+
+        function resetGame() {
+            qIndex = 0;
+            scores = { a: 0, b: 0, c: 0, d: 0 };
+            ['a','b','c','d'].forEach(t => document.getElementById(`score-${t}`).innerText = 0);
+            
+            // Reset Views - Go back to Start Screen
+            document.getElementById('quiz-stage').classList.add('hidden');
+            document.getElementById('final-screen').classList.add('hidden');
+            document.getElementById('game-over-content').classList.remove('hidden'); // Reset final screen internal state
+            document.getElementById('winner-reveal').classList.add('hidden'); // Reset final screen internal state
+            
+            // Show Start Screen
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+        }
+
+        // Init Quiz - No longer auto-load question, just setup
+        // loadBattleQuestion(); // Removed to let start screen take over
+
+        // --- ROAST BATTLE SIMULATION LOGIC ---
+        const topics = ["My Cat", "My House", "My Lunch", "My Shoes", "My Homework"];
+        
+        const battleScript = [
+            { side: 'left', text: "My [noun] is <strong>big</strong>." },
+            { side: 'right', text: "Ha! My [noun] is <strong>bigger</strong> than yours." },
+            { side: 'left', text: "My [noun] is the <strong>biggest</strong> in the world!" },
+            { side: 'right', text: "My [noun] is <strong>more expensive</strong>." },
+            { side: 'left', text: "My [noun] is the <strong>most expensive</strong> ever!" },
+            { side: 'right', text: "My [noun] is... uh... um..." },
+            { side: 'winner', text: "TIMED OUT! LEFT SIDE WINS!" }
+        ];
+
+        let battleStep = 0;
+        let currentTopic = "";
+        const battleBtn = document.getElementById('battle-btn');
+        const battleBtnText = document.getElementById('battle-btn-text');
+        const battleStatus = document.getElementById('battle-status');
+        const topicText = document.getElementById('topic-text');
+        const bubbleLeft = document.getElementById('bubble-left');
+        const bubbleRight = document.getElementById('bubble-right');
+        const textLeft = document.getElementById('text-left');
+        const textRight = document.getElementById('text-right');
+        const charLeft = document.getElementById('char-left');
+        const charRight = document.getElementById('char-right');
+
+        function startBattleRound() {
+            // Reset
+            battleStep = 0;
+            bubbleLeft.classList.remove('visible');
+            bubbleRight.classList.remove('visible');
+            battleBtn.disabled = true;
+            battleBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            battleStatus.style.opacity = '1';
+            
+            // Pick Topic
+            currentTopic = topics[Math.floor(Math.random() * topics.length)];
+            topicText.innerText = currentTopic;
+            topicText.classList.add('animate-pulse');
+
+            nextBattleLine();
+        }
+
+        function nextBattleLine() {
+            if (battleStep >= battleScript.length) {
+                // End
+                battleBtn.disabled = false;
+                battleBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                battleBtnText.innerText = "Start New Battle";
+                battleStatus.style.opacity = '0';
+                topicText.classList.remove('animate-pulse');
+                return;
+            }
+
+            const line = battleScript[battleStep];
+            // Format text with topic
+            const spokenText = line.text.replace('[noun]', currentTopic.split(' ')[1].toLowerCase());
+
+            if (line.side === 'winner') {
+                topicText.innerText = line.text;
+                topicText.style.color = '#fb7185';
+                charRight.classList.add('shake'); // Loser shakes
+                setTimeout(() => {
+                    charRight.classList.remove('shake');
+                    nextBattleLine();
+                }, 1000);
+                battleStep++;
+                return;
+            }
+
+            if (line.side === 'left') {
+                textLeft.innerHTML = spokenText;
+                bubbleLeft.classList.add('visible');
+                bubbleRight.classList.remove('visible');
+                charLeft.style.transform = "scale(1.1)";
+                charRight.style.transform = "scale(1)";
+            } else {
+                textRight.innerHTML = spokenText;
+                bubbleRight.classList.add('visible');
+                bubbleLeft.classList.remove('visible');
+                charRight.style.transform = "scale(1.1)";
+                charLeft.style.transform = "scale(1)";
+            }
+
+            battleStep++;
+            setTimeout(nextBattleLine, 1500); // Wait for reading
+        }
+
+    </script>
+</body>
+</html>
